@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CSIR-NET Mathematical Sciences CBT Practice Portal</title>
+<meta name="claude:search" content="CSIR-NET Mathematical Sciences computer based test simulator. Upload a question paper PDF and answer key, verify them, sit a timed exam with a question palette, then see a scored result dashboard and solution analysis. Looks like the NTA exam portal; similar to a mock test site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bl:#1a4f8b;--lb:#e8f1fb;--bd:#c9d3df;--g:#2e9e45;--r:#d9382c;--p:#7b3fa0;--gr:#cfd3d8}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Roboto,Arial,sans-serif;font-size:14px;color:#1c2733;background:#f4f6f9}
+button{font:inherit;cursor:pointer}.btn{background:var(--bl);color:#fff;border:1px solid var(--bl);padding:8px 16px;border-radius:3px}.btn:hover{background:#133d6e}.btn.o{background:#fff;color:var(--bl)}.btn.o:hover{background:var(--lb)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.top{background:var(--bl);color:#fff;padding:14px 24px}.top h1{margin:0;font-size:22px}.top p{margin:2px 0 0;opacity:.85}
+.wrap{max-width:1150px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--bd);border-radius:3px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;color:var(--bl)}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left}th{background:var(--lb)}.sc{overflow-x:auto}
+.dz{display:block;border:2px dashed #8aa4c4;background:var(--lb);padding:26px;text-align:center;margin-bottom:12px;cursor:pointer}.dz b,.dz span{display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.stat{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--c);padding:12px}.stat small{color:#556}.stat div{font-size:26px;font-weight:700;margin:4px 0}
+input[type=text],input[type=number],select{padding:5px;border:1px solid var(--bd);border-radius:3px;font:inherit}
+/* exam */
+#ex{display:flex;flex-direction:column;height:100vh;height:100dvh}.hd{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:2px solid var(--bl);padding:8px 14px;gap:10px;flex-wrap:wrap}
+.hd .t{font-weight:700;color:var(--bl)}.tmr{font:700 18px monospace;background:#fff6d6;border:1px solid #e0c060;padding:3px 10px}.hd button{background:#fff;border:1px solid var(--bd);padding:5px 9px}
+.body{flex:1;display:flex;min-height:0}.main{flex:0 0 75%;display:flex;flex-direction:column;border-right:1px solid var(--bd);background:#fff;min-width:0}
+.qb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--bd);background:#f7f9fc}.qb .sp{flex:1}
+#qs{flex:1;overflow:auto;padding:14px 20px}#qs img{display:block;max-width:none}
+.opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd);margin:6px 0;max-width:340px;cursor:pointer;background:#fff}.opt:hover{background:var(--lb)}
+.nav{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd);background:#f1f4f8;flex-wrap:wrap}
+.sb{flex:1;background:var(--lb);display:flex;flex-direction:column;min-width:0}.sbs{flex:1;overflow:auto;padding:10px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-bottom:10px}.leg span{display:flex;align-items:center;gap:6px}
+.pb{width:100%;aspect-ratio:1.2;border:1px solid #8a97a6;background:var(--gr);box-shadow:0 1px 2px #0003;font-weight:600;position:relative}
+.pb.a{background:var(--g);color:#fff}.pb.na{background:var(--r);color:#fff}.pb.m,.pb.am{background:var(--p);color:#fff;border-radius:50%}.pb.am::after{content:"";position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:#3ddc5a;border:1px solid #fff}.pb.cur{outline:3px solid #f0a000}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sw{display:inline-block;width:18px;height:16px;background:var(--gr);border:1px solid #8a97a6}.sw.a{background:var(--g)}.sw.na{background:var(--r)}.sw.m{background:var(--p);border-radius:50%}
+.tabs{display:flex;gap:4px;margin:8px 0}.tabs button{flex:1;padding:6px;border:1px solid var(--bd);background:#fff}.tabs .on{background:var(--bl);color:#fff}
+.md{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:9}.md>div{background:#fff;padding:20px;max-width:440px;width:92%;border-radius:3px}
+.ok{background:#e4f5e8;border-color:var(--g)}.bad{background:#fde6e4;border-color:var(--r)}.fb{margin-top:12px;padding:10px;border:1px solid;max-width:520px}
+.nt{display:flex;flex-wrap:wrap;gap:0;background:#fff;border-bottom:1px solid var(--bd)}.nt button{border:0;background:#fff;padding:12px 16px;border-bottom:3px solid transparent}.nt .on{border-color:var(--bl);color:var(--bl);font-weight:700}
+.bars{display:flex;gap:40px;align-items:flex-end;height:240px;padding:20px 30px 0;border-bottom:2px solid #556}.bar{flex:1;max-width:140px;text-align:center;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;min-height:2px}
+.tg{padding:1px 7px;border-radius:9px;color:#fff;font-size:12px}
+@media(max-width:800px){.body{flex-direction:column;overflow:auto}.main{flex:none;height:78vh}.sb{flex:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+</head><body><div id="app"></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=s=>document.querySelector(s),fx=n=>(+n).toFixed(2).replace(/\.?0+$/,''),H=h=>{$('#app').innerHTML=h};
+const hms=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+const DB=new Promise(r=>{const q=indexedDB.open('cbt',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result)});
+const idb=async(m,k,v)=>{const d=await DB;return new Promise((res,rej)=>{const t=d.transaction('k',m=='get'||m=='keys'?'readonly':'readwrite').objectStore('k');const q=m=='get'?t.get(k):m=='put'?t.put(v,k):m=='del'?t.delete(k):t.getAllKeys();q.onsuccess=()=>res(q.result);q.onerror=rej})};
+let P=null,E=null,R=null,D=null,tm=null,zm=100,cp='A',sf='all',si=0,rt='Overview',fP=null,fK=null;
+const DEF={A:[2,.5],B:[3,.75],C:[4.75,0]},COL={C:'#2e9e45',I:'#d9382c',U:'#8a97a6'},LB={C:'Correct',I:'Incorrect',U:'Unattempted'};
+const eq=(a,b)=>[...a].sort().join()==[...b].sort().join();
+const flag=q=>!q.ans.length||q.ans.some(a=>!(a>=1&&a<=4))||(q.type=='MCQ'&&q.ans.length>1);
+
+/* ---------- PDF parsing ---------- */
+async function parsePDF(file,imgs,st){
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,Q={},pcs={};let cur=null,part='A',txt='',name='';
+ for(let p=1;p<=pdf.numPages;p++){
+  st(`Reading page ${p} of ${pdf.numPages} (${file.name})`);
+  const pg=await pdf.getPage(p),vp=pg.getViewport({scale:1.6}),tc=await pg.getTextContent();
+  const it=tc.items.filter(i=>i.str.trim()).map(i=>{const y=vp.convertToViewportPoint(i.transform[4],i.transform[5])[1];return{s:i.str.trim(),y,h:(i.height||10)*1.6}});
+  txt+=it.map(i=>i.s).join(' ')+' ';
+  if(!name){const m=it.find(i=>/CSIR NET .*20\d\d/i.test(i.s));if(m)name=m.s}
+  if(!imgs||it.some(i=>/ANSWER KEY\]/.test(i.s)))continue;
+  const top=(it.find(i=>/ISO 9001/.test(i.s))?.y||0)+12,fo=it.find(i=>/TO JOIN OUR COURSES/.test(i.s)),foot=fo?fo.y-fo.h-8:vp.height;
+  const mk=[];it.forEach(i=>{let m;if(m=i.s.match(/^QUES\s+(\d+)\s*:/))mk.push({k:'q',n:+m[1],y:i.y-i.h-6});else if(m=i.s.match(/^PART-([ABC])\s*$/))mk.push({k:'p',l:m[1],y:i.y-i.h-6})});
+  mk.sort((a,b)=>a.y-b.y);const segs=[];let start=top;
+  for(const m of mk){if(cur)segs.push([cur,start,m.y]);if(m.k=='q'){cur=m.n;start=m.y;Q[cur]={part}}else{part=m.l;cur=null}}
+  if(cur)segs.push([cur,start,foot]);
+  if(segs.length){const big=document.createElement('canvas');big.width=vp.width;big.height=vp.height;await pg.render({canvasContext:big.getContext('2d'),viewport:vp}).promise;
+   for(const [n,a,b] of segs){const y0=Math.max(0,a),y1=Math.min(vp.height,b),h=y1-y0;if(h<30)continue;const c=document.createElement('canvas');c.width=vp.width;c.height=h;c.getContext('2d').drawImage(big,0,y0,vp.width,h,0,0,vp.width,h);(pcs[n]=pcs[n]||[]).push(c)}}
+ }
+ const imgOf=n=>{const a=pcs[n]||[],c=document.createElement('canvas');c.width=a[0]?.width||1;c.height=a.reduce((s,x)=>s+x.height,0)||1;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);let y=0;a.forEach(k=>{x.drawImage(k,0,y);y+=k.height});return c.toDataURL('image/jpeg',.82)};
+ return{Q,imgOf,txt,name};
+}
+function parseKey(txt){
+ const s=txt.indexOf('[ANSWER KEY]'),t=(s>=0?txt.slice(s):txt).split(/Table\s+1/)[0].match(/\d+(?:,\d+)*/g)||[];
+ let i=0;while(i<t.length&&!(t[i]=='1'&&t[i+2]=='2'&&t[i+4]=='3'))i++;
+ const K={};let n=1;while(t[i]==String(n)&&t[i+1]!==undefined){K[n]=t[i+1].split(',').map(Number);i+=2;n++}return K}
+async function process(){
+ if(!fP)return alert('Please add the question paper PDF.');
+ const st=m=>$('#st').textContent=m;$('#go').disabled=true;
+ try{const a=await parsePDF(fP,true,st);let K=parseKey(a.txt);
+  if(fK){const b=await parsePDF(fK,false,st);K=parseKey(b.txt)}
+  const ns=Object.keys(a.Q).map(Number).sort((x,y)=>x-y);if(!ns.length)throw Error('No questions detected in this PDF.');
+  const qs=ns.map(n=>{const pt=a.Q[n].part,[pos,neg]=DEF[pt];return{n,part:pt,type:pt=='C'?'MSQ':'MCQ',img:a.imgOf(n),ans:K[n]||[],pos,neg}});
+  D={id:'p'+Date.now(),name:a.name||fP.name.replace(/\.pdf$/i,''),date:Date.now(),dur:180,qs,keyCount:Object.keys(K).length};go('verify')}
+ catch(e){st('Error: '+e.message);$('#go').disabled=false}}
+
+/* ---------- views ---------- */
+function go(v){clearInterval(tm);window.scrollTo(0,0);({home,upload,verify,instr,exam,result,sol,hist}[v])()}
+const head=(t)=>`<div class="top"><h1>CSIR-NET MATHEMATICAL SCIENCES</h1><p>Computer Based Test Practice Portal${t?' — '+t:''}</p></div>`;
+async function allRes(){const ks=(await idb('keys')).filter(k=>String(k).startsWith('res:')),o=[];for(const k of ks)o.push(await idb('get',k));return o.sort((a,b)=>b.date-a.date)}
+function stats(L,all){const c=L.filter(x=>x.r=='C').length,i=L.filter(x=>x.r=='I').length,u=L.length-c-i,att=c+i;
+ return{c,i,u,att,n:L.length,score:L.reduce((s,x)=>s+x.m,0),max:all.reduce((s,x)=>s+x.pos,0),acc:att?c/att*100:0,t:L.reduce((s,x)=>s+x.t,0)}}
+async function home(){const rs=await allRes();
+ H(head()+`<div class="wrap"><div class="card"><button class="btn" onclick="${P?'go(\'instr\')':'go(\'upload\')'}">Start New Examination</button> <button class="btn o" onclick="go('upload')">Upload Question Paper</button> <button class="btn o" onclick="go('hist')">Previous Tests</button></div>
+ <div class="card"><h2>Uploaded examination</h2>${P?`<table><tr><th>Name</th><th>Year</th><th>Total questions</th><th>Maximum marks</th><th>Duration</th><th>Uploaded</th></tr><tr><td>${P.name}</td><td>${(P.name.match(/20\d\d/)||['-'])[0]}</td><td>${P.qs.length}</td><td>${fx(P.qs.reduce((s,q)=>s+q.pos,0))}</td><td>${P.dur} min</td><td>${new Date(P.date).toLocaleDateString()}</td></tr></table>`:'No verified paper yet. Upload a question paper and answer key to begin.'}</div>
+ <div class="card"><h2>Examination statistics</h2>${rs.length?`Tests taken: <b>${rs.length}</b> &nbsp; Best score: <b>${fx(Math.max(...rs.map(r=>stats(r.qs,r.qs).score)))}</b> &nbsp; Average accuracy: <b>${fx(rs.reduce((s,r)=>s+stats(r.qs,r.qs).acc,0)/rs.length)}%</b>`:'No attempts yet.'}</div>
+ <div class="card"><h2>Recent examinations</h2>${histTable(rs.slice(0,5))}</div></div>`)}
+function histTable(rs){return rs.length?`<div class="sc"><table><tr><th>Examination</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th><th>Time</th><th></th></tr>${rs.map(r=>{const s=stats(r.qs,r.qs);return`<tr><td>${r.name}</td><td>${new Date(r.date).toLocaleString()}</td><td>${fx(s.score)} / ${fx(s.max)}</td><td>${fx(s.acc)}%</td><td>${s.c}</td><td>${s.i}</td><td>${hms(s.t)}</td><td><button class="btn o" onclick="openRes('${r.id}',0)">Result</button> <button class="btn o" onclick="openRes('${r.id}',1)">Solutions</button></td></tr>`}).join('')}</table></div>`:'No completed tests yet.'}
+async function openRes(id,s){R=await idb('get','res:'+id);const p=await idb('get','paper:'+R.pid);if(!p)return alert('The paper for this attempt is no longer stored.');P=p;rt='Overview';sf='all';si=0;go(s?'sol':'result')}
+async function hist(){H(head('Previous Tests')+`<div class="wrap"><button class="btn o" onclick="go('home')">Back to Home</button><div class="card" style="margin-top:12px"><h2>Previous Tests</h2>${histTable(await allRes())}</div></div>`)}
+function zone(id,t){return`<label class="dz" ondragover="event.preventDefault()" ondrop="event.preventDefault();setF('${id}',event.dataTransfer.files[0])"><input type="file" accept="application/pdf" hidden onchange="setF('${id}',this.files[0])"><b>${t}</b><span id="${id}n">Drag &amp; drop a PDF here, or click to browse</span></label>`}
+function setF(id,f){if(!f)return;id=='fp'?fP=f:fK=f;$('#'+id+'n').textContent=f.name}
+function upload(){H(head('Upload')+`<div class="wrap"><div class="card"><h2>Upload question paper and answer key</h2>${zone('fp','File 1: Question Paper PDF')}${zone('fk','File 2: Official Answer Key PDF (optional if the key is printed inside File 1)')}<button class="btn" id="go" onclick="process()">Extract &amp; Verify</button> <button class="btn o" onclick="go('home')">Cancel</button><p id="st"></p><p style="color:#556">Questions are preserved as images cropped from the original PDF, so equations, graphs and diagrams stay exact. Nothing is guessed: any question without a matching key entry is flagged.</p></div></div>`)}
+function verify(){const q=D.qs,bad=q.filter(flag).length,cn=x=>q.filter(y=>y.part==x).length;
+ H(head('Verification')+`<div class="wrap"><div class="card"><h2>${D.name}</h2>Questions extracted: <b>${q.length}</b> &nbsp; Part A: <b>${cn('A')}</b> &nbsp; Part B: <b>${cn('B')}</b> &nbsp; Part C: <b>${cn('C')}</b> &nbsp; MCQ: <b>${q.filter(x=>x.type=='MCQ').length}</b> &nbsp; MSQ: <b>${q.filter(x=>x.type=='MSQ').length}</b> &nbsp; Key entries read: <b>${D.keyCount}</b> &nbsp; Max marks: <b>${fx(q.reduce((s,x)=>s+x.pos,0))}</b><br><br>Name <input type="text" value="${D.name}" onchange="D.name=this.value" size="30"> Duration (min) <input type="number" value="${D.dur}" min="1" style="width:80px" onchange="D.dur=+this.value">
+ <p style="color:${bad?'#d9382c':'#2e9e45'}"><b>${bad?bad+' question(s) flagged — fix the highlighted rows (missing or invalid answer).':'All questions have a key entry. Please spot-check before approving.'}</b> Part C never carries negative marks.</p>
+ <button class="btn" ${bad?'disabled':''} onclick="approve()">Approve &amp; Continue</button> <button class="btn o" onclick="go('upload')">Back</button></div>
+ <div class="card sc"><table><tr><th>Q</th><th>Part</th><th>Type</th><th>Answer (e.g. 1 or 1,3)</th><th>+Marks</th><th>−Marks</th><th>Original</th></tr>${q.map((x,i)=>`<tr style="${flag(x)?'background:#fde6e4':''}"><td>${x.n}</td><td><select onchange="ed(${i},'part',this.value)">${'ABC'.split('').map(l=>`<option ${l==x.part?'selected':''}>${l}</option>`).join('')}</select></td><td><select onchange="ed(${i},'type',this.value)"><option ${x.type=='MCQ'?'selected':''}>MCQ</option><option ${x.type=='MSQ'?'selected':''}>MSQ</option></select></td><td><input type="text" size="8" value="${x.ans.join(',')}" onchange="ed(${i},'ans',this.value)"></td><td><input type="number" step=".25" style="width:70px" value="${x.pos}" onchange="ed(${i},'pos',this.value)"></td><td><input type="number" step=".25" style="width:70px" value="${x.part=='C'?0:x.neg}" ${x.part=='C'?'disabled':''} onchange="ed(${i},'neg',this.value)"></td><td><details><summary>View</summary><img src="${x.img}" style="max-width:700px;width:100%"></details></td></tr>`).join('')}</table></div></div>`)}
+function ed(i,k,v){const q=D.qs[i];if(k=='ans')q.ans=v.split(/[ ,]+/).filter(Boolean).map(Number);else if(k=='pos'||k=='neg')q[k]=+v;else q[k]=v;if(k=='part'){[q.pos,q.neg]=DEF[v];q.type=v=='C'?'MSQ':'MCQ'}verify()}
+async function approve(){P=D;D=null;await idb('put','paper:'+P.id,P);await idb('put','last',P.id);go('instr')}
+function instr(){const q=P.qs,pm=l=>{const x=q.find(y=>y.part==l);return x?`+${fx(x.pos)} / −${fx(l=='C'?0:x.neg)}`:'-'};
+ H(head('Instructions')+`<div class="wrap"><div class="card"><h2>${P.name} — General Instructions</h2><p>Questions: <b>${q.length}</b> &nbsp; Maximum marks: <b>${fx(q.reduce((s,x)=>s+x.pos,0))}</b> &nbsp; Duration: <input type="number" id="du" value="${P.dur}" style="width:80px"> minutes</p>
+ <table style="max-width:520px"><tr><th>Part</th><th>Type</th><th>Correct / Wrong</th></tr><tr><td>A</td><td>MCQ</td><td>${pm('A')}</td></tr><tr><td>B</td><td>MCQ</td><td>${pm('B')}</td></tr><tr><td>C</td><td>MSQ (all correct options required)</td><td>${pm('C')} — no negative marking</td></tr></table>
+ <ol><li>The countdown timer is shown at the top right. The exam is submitted automatically at 00:00:00.</li><li>Select an answer, then click <b>Save &amp; Next</b> to save it. <b>Mark for Review &amp; Next</b> saves your selection and flags the question. <b>Clear Response</b> removes it.</li><li>Click any number in the palette to jump to that question. Leaving a question without saving does not save the selection.</li><li>Question options are shown as Option 1–4 in the order printed in the paper. In MSQ questions, select every correct option.</li><li>Unattempted questions score zero.</li></ol>
+ <p><span class="sw"></span> Not Visited &nbsp; <span class="sw na"></span> Not Answered &nbsp; <span class="sw a"></span> Answered &nbsp; <span class="sw m"></span> Marked for Review &nbsp; <span class="sw m" style="box-shadow:inset -5px -5px 0 #3ddc5a"></span> Answered &amp; Marked</p>
+ <p><b>Mode:</b> <label><input type="radio" name="md" value="real" checked> Real Examination Mode</label> &nbsp; <label><input type="radio" name="md" value="practice"> Practice Mode (instant feedback)</label></p>
+ <label><input type="checkbox" id="ag" onchange="$('#sb').disabled=!this.checked"> I have read and understood all examination instructions.</label><br><br><button class="btn" id="sb" disabled onclick="start()">Start Examination</button> <button class="btn o" onclick="go('home')">Cancel</button></div></div>`)}
+function start(){const n=P.qs.length,d=+$('#du').value||P.dur;E={pid:P.id,mode:document.querySelector('[name=md]:checked').value,end:Date.now()+d*6e4,saved:P.qs.map(()=>[]),sel:[],mark:P.qs.map(()=>0),vis:P.qs.map(()=>0),spent:P.qs.map(()=>0),fb:P.qs.map(()=>0),cur:0,dur:d};E.vis[0]=1;cp=P.qs[0].part;save2();document.documentElement.requestFullscreen?.().catch(()=>{});go('exam')}
+const save2=()=>idb('put','cur',E);
+const st=i=>{const a=E.saved[i].length>0,m=E.mark[i];return!E.vis[i]?'nv':a&&m?'am':m?'m':a?'a':'na'};
+function exam(){if(!E||!P)return go('home');draw();tm=setInterval(tick,1000)}
+function tick(){const r=Math.max(0,Math.round((E.end-Date.now())/1e3));E.spent[E.cur]++;const t=$('#tmr');if(t)t.textContent=hms(r);const q=$('#qt');if(q)q.textContent=hms(E.spent[E.cur]);if(r%5==0)save2();if(r<=0){clearInterval(tm);final()}}
+function draw(keep){const q=P.qs[E.cur],i=E.cur,sc=keep&&$('#qs')?$('#qs').scrollTop:0,c={a:0,na:0,nv:0,m:0,am:0};P.qs.forEach((_,k)=>c[st(k)]++);
+ const g=E.fb[i]?(()=>{const s=E.saved[i],ok=eq(s,q.ans),m=ok?q.pos:-(q.part=='C'?0:q.neg);return`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Incorrect'}</b> — Official answer: ${q.ans.join(', ')} — Marks: ${m>0?'+':''}${fx(m)}<br>Explanation: not provided in the uploaded key.</div>`})():'';
+ H(`<div id="ex"><div class="hd"><span class="t">${P.name}</span><b style="color:var(--bl)">CSIR-NET CBT Portal</b><span><span class="tmr" id="tmr">${hms(Math.max(0,Math.round((E.end-Date.now())/1e3)))}</span> <span title="Time warning">⚠</span> <button onclick="alert('Instructions: Save &amp; Next saves your answer. Mark for Review flags a question. Palette colours: green answered, red not answered, grey not visited, purple marked.')">View Instructions</button> <button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Full screen</button></span></div>
+ <div class="body"><div class="main"><div class="qb"><b>${q.type}</b><span style="color:var(--g)">+${fx(q.pos)}</span><span style="color:var(--r)">−${fx(q.part=='C'?0:q.neg)}</span><b>Question ${q.n}</b><span>Part ${q.part}</span><span class="sp"></span><span>Time on question: <b id="qt">${hms(E.spent[i])}</b></span><button onclick="zm=Math.max(50,zm-10);draw(1)">A−</button><button onclick="zm=Math.min(160,zm+10);draw(1)">A+</button></div>
+ <div id="qs"><img src="${q.img}" style="width:${zm}%">${[1,2,3,4].map(o=>`<label class="opt"><input type="${q.type=='MSQ'?'checkbox':'radio'}" name="o" ${E.sel.includes(o)?'checked':''} onchange="pick(${o})"> Option ${o}</label>`).join('')}${q.type=='MSQ'?'<small>More than one option may be correct.</small>':''}${g}</div>
+ <div class="nav"><button class="btn o" onclick="markNext()">Mark for Review &amp; Next</button><button class="btn o" onclick="clr()">Clear Response</button><button class="btn o" onclick="prev()">Previous Question</button><button class="btn" onclick="saveNext()">Save &amp; Next</button></div></div>
+ <div class="sb"><div class="sbs"><div class="leg"><span><span class="sw a"></span> Answered ${c.a}</span><span><span class="sw na"></span> Not Answered ${c.na}</span><span><span class="sw"></span> Not Visited ${c.nv}</span><span><span class="sw m"></span> Marked ${c.m}</span><span style="grid-column:1/3"><span class="sw m" style="box-shadow:inset -5px -5px 0 #3ddc5a"></span> Answered &amp; Marked for Review ${c.am}</span></div>
+ <b>PAPER</b><div class="tabs">${['A','B','C'].map(l=>`<button class="${cp==l?'on':''}" onclick="cp='${l}';draw(1)">Part ${l}</button>`).join('')}</div>
+ <div class="pg">${P.qs.map((x,k)=>x.part==cp?`<button class="pb ${st(k)} ${k==i?'cur':''}" onclick="goq(${k})">${x.n}</button>`:'').join('')}</div></div>
+ <div style="padding:10px;border-top:1px solid var(--bd)"><button class="btn" style="width:100%" onclick="askSubmit()">Submit Test</button></div></div></div></div>`);
+ $('#qs').scrollTop=sc}
+function goq(j){E.cur=j;E.sel=[...E.saved[j]];E.vis[j]=1;cp=P.qs[j].part;save2();draw()}
+function pick(o){const t=P.qs[E.cur].type;E.sel=t=='MSQ'?(E.sel.includes(o)?E.sel.filter(x=>x!=o):[...E.sel,o]):[o];draw(1)}
+function nxt(){E.cur<P.qs.length-1?goq(E.cur+1):(save2(),draw())}
+function prev(){E.cur>0?goq(E.cur-1):0}
+function clr(){E.sel=[];E.saved[E.cur]=[];E.fb[E.cur]=0;save2();draw(1)}
+function saveNext(){const i=E.cur;E.saved[i]=[...E.sel];E.mark[i]=0;if(E.mode=='practice'&&E.sel.length&&!E.fb[i]){E.fb[i]=1;save2();return draw(1)}nxt()}
+function markNext(){E.saved[E.cur]=[...E.sel];E.mark[E.cur]=1;nxt()}
+function askSubmit(){const c={a:0,na:0,nv:0,m:0,am:0};P.qs.forEach((_,k)=>c[st(k)]++);const d=document.createElement('div');d.className='md';d.id='md';
+ d.innerHTML=`<div><h2>Submit Test</h2><table><tr><td>Total questions</td><td>${P.qs.length}</td></tr><tr><td>Answered</td><td>${c.a+c.am}</td></tr><tr><td>Not answered</td><td>${c.na}</td></tr><tr><td>Marked for review</td><td>${c.m+c.am}</td></tr><tr><td>Not visited</td><td>${c.nv}</td></tr><tr><td>Remaining time</td><td>${hms(Math.max(0,Math.round((E.end-Date.now())/1e3)))}</td></tr></table><p><b>Are you sure you want to submit your examination?</b></p><button class="btn o" onclick="$('#md').remove()">Go Back to Examination</button> <button class="btn" onclick="final()">Yes, Submit Test</button></div>`;document.body.appendChild(d)}
+let sub=false;
+function final(){if(sub||!E)return;sub=true;clearInterval(tm);
+ const qs=P.qs.map((q,i)=>{const s=E.saved[i]||[],neg=q.part=='C'?0:q.neg;let r='U',m=0;if(s.length){if(eq(s,q.ans)){r='C';m=q.pos}else{r='I';m=-neg}}return{n:q.n,i,part:q.part,type:q.type,sel:s,ans:q.ans,r,m,t:E.spent[i]||0,mk:!!E.mark[i],pos:q.pos}});
+ R={id:'r'+Date.now(),pid:P.id,name:P.name,date:Date.now(),mode:E.mode,qs};idb('put','res:'+R.id,R);idb('del','cur');E=null;sub=false;document.fullscreenElement&&document.exitFullscreen();rt='Overview';go('result')}
+function result(){const L=R.qs,S=stats(L,L),card=(t,v,s,c,ic)=>`<div class="stat" style="--c:${c}"><small>${ic} ${t}</small><div>${v}</div><small>${s}</small></div>`;
+ const nav=['Overview','All','Correct','Incorrect','Unattempted','Marked for Review'];
+ let b;if(rt=='Overview'){const pc=k=>S.n?fx(k/S.n*100):0,bar=(k,l)=>`<div class="bar" style="color:${COL[l]}">${k}<i style="height:${S.n?k/S.n*180:0}px;background:${COL[l]}">${pc(k)}%</i></div>`;
+  const row=(n,l)=>{const s=stats(l,l);return`<tr><td><b>${n}</b></td><td style="color:#d97a00"><b>${fx(s.score)}</b> / ${fx(s.max)}</td><td style="color:#1a6fc4">${s.att} / ${s.n}</td><td style="color:#0a8a9a">${fx(s.acc)}%</td><td style="color:var(--g)">${s.c}</td><td style="color:var(--r)">${s.i}</td><td style="color:#667">${s.u}</td><td style="color:var(--p)">${hms(s.t)}</td></tr>`};
+  const top=[...L].filter(x=>x.t).sort((a,b)=>b.t-a.t).slice(0,3).map(x=>`Q${x.n} (${hms(x.t)})`).join(', ');
+  b=`<div class="grid">${card('Your Score',fx(S.score),'out of '+fx(S.max),'#e8820c','★')}${card('Rank','N/A','No comparison data','#7b3fa0','♛')}${card('Percentile','N/A','No comparison data','#1a6fc4','%')}${card('Correct',S.c,'questions','#2e9e45','✔')}${card('Incorrect',S.i,'questions','#d9382c','✖')}${card('Unattempted',S.u,'questions','#8a97a6','○')}${card('Accuracy',fx(S.acc)+'%','correct ÷ attempted','#0aa5b8','◎')}</div>
+  <div class="card" style="margin-top:16px"><h2>Performance Breakdown</h2><div class="bars">${bar(S.c,'C')}${bar(S.i,'I')}${bar(S.u,'U')}</div><div style="display:flex;gap:40px;padding:6px 30px;font-weight:600"><span style="flex:1;max-width:140px;text-align:center">Correct</span><span style="flex:1;max-width:140px;text-align:center">Incorrect</span><span style="flex:1;max-width:140px;text-align:center">Unattempted</span></div></div>
+  <div class="card sc"><h2>Sectional Summary</h2><table><tr><th>Section Name</th><th>Score</th><th>Attempted</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Time</th></tr>${['A','B','C'].map(p=>row('Part '+p,L.filter(x=>x.part==p))).join('')}${row('Overall',L)}</table><p>Average time per attempted question: <b>${S.att?hms(Math.round(S.t/S.att)):'-'}</b> &nbsp; Most time spent: <b>${top||'-'}</b> &nbsp; Mode: <b>${R.mode=='real'?'Real Examination':'Practice'}</b></p></div>`}
+ else{const f={All:()=>1,Correct:x=>x.r=='C',Incorrect:x=>x.r=='I',Unattempted:x=>x.r=='U','Marked for Review':x=>x.mk}[rt];
+  b=`<div class="card sc"><table><tr><th>Q</th><th>Part</th><th>Type</th><th>Your answer</th><th>Correct answer</th><th>Result</th><th>Marks</th><th>Time</th><th></th></tr>${L.filter(f).map(x=>`<tr><td>${x.n}</td><td>${x.part}</td><td>${x.type}</td><td>${x.sel.join(',')||'—'}</td><td>${x.ans.join(',')}</td><td><span class="tg" style="background:${COL[x.r]}">${LB[x.r]}</span></td><td>${x.m>0?'+':''}${fx(x.m)}</td><td>${hms(x.t)}</td><td><button class="btn o" onclick="sf='all';si=${x.i};go('sol')">View</button></td></tr>`).join('')}</table></div>`}
+ H(`<div style="background:#fff;border-bottom:1px solid var(--bd);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span><button class="btn o" onclick="go('home')">← Back to Results</button> <b>${R.name}</b></span><button class="btn" onclick="sf='all';si=0;go('sol')">Solution Analysis</button></div><div class="nt">${nav.map(n=>`<button class="${rt==n?'on':''}" onclick="rt='${n}';result()">${n}</button>`).join('')}</div><div class="wrap">${b}</div>`)}
+function sol(){const F={all:()=>1,C:x=>x.r=='C',I:x=>x.r=='I',U:x=>x.r=='U',M:x=>x.mk},L=R.qs.filter(F[sf]);let k=L.findIndex(x=>x.i==si);if(k<0){k=0;si=L[0]?.i}const x=L[k],q=x&&P.qs[x.i];
+ H(`<div style="background:#fff;border-bottom:1px solid var(--bd);padding:10px 20px"><button class="btn o" onclick="go('result')">← Back to Results</button> Filter <select onchange="sf=this.value;si=-1;sol()">${[['all','All'],['C','Correct'],['I','Incorrect'],['U','Unattempted'],['M','Marked for Review']].map(([v,l])=>`<option value="${v}" ${sf==v?'selected':''}>${l}</option>`).join('')}</select> ${L.length} question(s)</div><div class="wrap">${x?`<div class="card"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Question ${x.n}</b><span>Part ${x.part}</span><span>${x.type}</span><span class="tg" style="background:${COL[x.r]}">${LB[x.r]}</span><b>Marks: ${x.m>0?'+':''}${fx(x.m)}</b><span>Time: ${hms(x.t)}</span>${x.mk?'<span class="tg" style="background:var(--p)">Marked</span>':''}</div><div class="sc"><img src="${q.img}" style="max-width:100%;margin:12px 0"></div>${[1,2,3,4].map(o=>{const c=x.ans.includes(o),s=x.sel.includes(o);return`<div class="opt ${c?'ok':s?'bad':''}" style="cursor:default">Option ${o} ${c?'✔ Correct answer':''} ${s?'· Your response':''}</div>`}).join('')}<p>Your response: <b>${x.sel.join(', ')||'Not attempted'}</b> &nbsp; Official answer: <b>${x.ans.join(', ')}</b></p><p><b>Solution:</b> not provided in the uploaded answer key.</p><button class="btn o" ${k?'':'disabled'} onclick="si=${L[k-1]?.i};sol()">Previous</button> <button class="btn" ${k<L.length-1?'':'disabled'} onclick="si=${L[k+1]?.i};sol()">Next</button></div>`:'<div class="card">No questions match this filter.</div>'}</div>`)}
+(async()=>{try{const l=await idb('get','last');if(l)P=await idb('get','paper:'+l);const c=await idb('get','cur');if(c&&P&&c.pid==P.id){E=c;E.sel=[...E.saved[E.cur]];return go('exam')}}catch(e){}go('home')})();
+</script></body></html>
